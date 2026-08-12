@@ -270,7 +270,7 @@ function apply_camera_transforms(v) {
     };
 }
 function update_camera() {
-    const speed = 2.5;
+    const speed = 1.2; 
 
     // Forward direction in world space based on camera yaw
     // When yaw=0, camera faces +Z. Yaw increases when turning right.

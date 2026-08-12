@@ -112,6 +112,28 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
+let step_hold_timeout = null;
+let step_hold_interval = null;
+
+function stop_step_hold() {
+    clearTimeout(step_hold_timeout);
+    clearInterval(step_hold_interval);
+    step_hold_timeout = null;
+    step_hold_interval = null;
+}
+
+step_btn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    one_step();
+    step_hold_timeout = setTimeout(() => {
+        step_hold_interval = setInterval(one_step, 100);
+    }, 400);
+});
+
+["pointerup", "pointerleave", "pointercancel"].forEach(evt => {
+    step_btn.addEventListener(evt, stop_step_hold);
+});
+
 reset_btn.addEventListener("click", () => {
     grid_size[0] = parseInt(grid_x_input.value) || 12;
     grid_size[1] = parseInt(grid_y_input.value) || 12;

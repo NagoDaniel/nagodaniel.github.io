@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A_star</title>
     <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
         body{
             margin: 0;
             padding: 12px;
@@ -20,10 +23,14 @@
             display: grid;
             grid-template-columns: repeat(10,1fr);
             gap: 2px;
-            width: auto;
-            min-height: 90vh;
-            
-            
+            width: 100%;
+            max-width: 90vh;
+        }
+        @media (max-width: 600px) {
+            #grid_div {
+                max-height: 70dvh;
+                overflow: auto;
+            }
         }
         .cell{
             aspect-ratio: 1/1;
@@ -35,6 +42,19 @@
         }
         .wall{
             background-color: gray;
+        }
+        #controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        #controls input[type="number"] {
+            width: 70px;
+        }
+        #controls button {
+            padding: 6px 12px;
         }
 
     </style>
@@ -48,7 +68,7 @@
         <button id = "reset_btn">Reset</button>
         <input type="number" id = "grid_x_input" name="grid_x_input" placeholder="width">
         <input type="number" id = "grid_y_input" name="grid_y_input" placeholder="height">
-        <p style="color:aliceblue">Press Enter</p>
+        <button id = "step_btn">Step (or press Enter)</button>
     </div>
     
     <script src="main.js" defer></script>
